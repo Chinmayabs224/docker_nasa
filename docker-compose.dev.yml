@@ -1,0 +1,17 @@
+services:
+  exoclassify:
+    build: .
+    container_name: exoclassify-dev
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount entire directory for hot reload
+      - .:/app
+      # Exclude Python cache
+      - /app/__pycache__
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - PYTHONUNBUFFERED=1
+    command: python flask_app.py
+    restart: unless-stopped

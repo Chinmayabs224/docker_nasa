@@ -1,0 +1,21 @@
+services:
+  exoclassify:
+    build: .
+    container_name: exoclassify-app
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount visualizations directory to persist generated files
+      - ./visualizations:/app/visualizations
+      # Mount model file if it exists
+      - ./kepler_rf_planet_classifier.joblib:/app/kepler_rf_planet_classifier.joblib
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5000')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
